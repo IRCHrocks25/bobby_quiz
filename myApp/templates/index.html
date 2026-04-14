@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Readiness & Growth Assessment — Bobby Davidowitz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B2545;
+    --navy-mid: #1A3A6B;
+    --navy-light: #1E4D8C;
+    --gold: #C9A84C;
+    --gold-light: #E2C06A;
+    --gold-pale: #F7EDD3;
+    --gold-dim: #B8923A;
+    --white: #FFFFFF;
+    --off-white: #F9F6EE;
+    --cream: #F3EDD8;
+    --text-dark: #0B2545;
+    --text-mid: #3D5A80;
+    --text-muted: #6B84A0;
+    --border: rgba(201,168,76,0.25);
+    --border-strong: rgba(201,168,76,0.5);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── DECORATIVE BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 85% 10%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 5% 80%, rgba(11,37,69,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 5rem;
+  }
+
+  /* ── HEADER BAR ── */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 0 2rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+  .topbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+  }
+  .topbar-brand span { color: var(--gold); }
+  .topbar-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ── HERO (INTRO SCREEN) ── */
+  #screen-intro { animation: fadeUp 0.6s ease both; }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--text-mid);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .hero-stat { text-align: left; }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  .hero-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+    margin-bottom: 2.5rem;
+    opacity: 0.3;
+  }
+
+  .btn-start {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--navy);
+    color: var(--gold-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 14px 32px;
+    border: 1px solid var(--navy-mid);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+  }
+  .btn-start:hover {
+    background: var(--navy-mid);
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-1px);
+  }
+  .btn-start svg { transition: transform 0.2s; }
+  .btn-start:hover svg { transform: translateX(4px); }
+
+  .hero-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 1rem;
+  }
+
+  /* ── QUIZ SCREEN ── */
+  #screen-quiz { display: none; animation: fadeUp 0.5s ease both; }
+
+  /* ── PROGRESS ── */
+  .progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+  .progress-section {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+  .progress-count {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .progress-track {
+    height: 2px;
+    background: rgba(201,168,76,0.15);
+    border-radius: 1px;
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold-light));
+    border-radius: 1px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .section-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .section-name span { color: var(--gold); }
+
+  /* ── QUESTIONS ── */
+  .question-block { margin-bottom: 2rem; }
+  .q-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 13px 16px;
+    background: var(--white);
+    border: 1px solid rgba(11,37,69,0.1);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .opt:hover {
+    border-color: var(--gold);
+    background: var(--cream);
+  }
+  .opt.selected {
+    border-color: var(--gold);
+    background: var(--gold-pale);
+    box-shadow: inset 3px 0 0 var(--gold);
+  }
+
+  .opt-key {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid rgba(11,37,69,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.15s;
+  }
+  .opt.selected .opt-key {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--white);
+  }
+  .opt-text {
+    font-size: 14px;
+    color: var(--text-dark);
+    line-height: 1.5;
+  }
+
+  /* ── NAV BUTTONS ── */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 11px 24px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid;
+  }
+  .btn-back {
+    background: transparent;
+    color: var(--text-muted);
+    border-color: rgba(11,37,69,0.15);
+  }
+  .btn-back:hover { border-color: var(--navy); color: var(--navy); }
+  .btn-back:disabled { opacity: 0.3; pointer-events: none; }
+
+  .btn-next {
+    background: var(--navy);
+    color: var(--gold-light);
+    border-color: var(--navy);
+  }
+  .btn-next:hover { background: var(--navy-mid); border-color: var(--gold); color: var(--gold); }
+  .btn-next:disabled { opacity: 0.35; pointer-events: none; }
+
+  .section-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .sdot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.2);
+    transition: all 0.2s;
+  }
+  .sdot.active { background: var(--gold); width: 18px; border-radius: 3px; }
+  .sdot.done { background: var(--gold-dim); opacity: 0.6; }
+
+  /* ── RESULTS SCREEN ── */
+  #screen-results { display: none; animation: fadeUp 0.6s ease both; }
+
+  .results-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 0.5rem;
+  }
+  .results-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 2rem;
+    line-height: 1.2;
+  }
+
+  /* Score hero */
+  .score-hero {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    background: var(--navy);
+    border-radius: 4px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .score-hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 40px solid rgba(201,168,76,0.08);
+  }
+  .score-ring-wrap {
+    position: relative;
+    flex-shrink: 0;
+    width: 110px; height: 110px;
+  }
+  .score-ring-wrap svg { width: 110px; height: 110px; }
+  .score-inner {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+  }
+  .score-pct {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .score-of {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 2px;
+  }
+  .score-text { flex: 1; }
+  .score-tier {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .score-tier-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .score-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+  }
+
+  /* Section breakdown */
+  .breakdown-title {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    margin-top: 1.75rem;
+    font-weight: 500;
+  }
+
+  .section-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1.75rem;
+  }
+  @media(max-width: 480px){ .section-cards { grid-template-columns: 1fr; } }
+
+  .section-card {
+    background: var(--white);
+    border: 1px solid rgba(11,37,69,0.08);
+    border-radius: 2px;
+    padding: 14px 16px;
+  }
+  .sc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .sc-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .sc-score {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gold-dim);
+  }
+  .sc-bar {
+    height: 3px;
+    background: rgba(201,168,76,0.12);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .sc-fill {
+    height: 100%;
+    border-radius: 1px;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold-light));
+    transition: width 1s cubic-bezier(.4,0,.2,1);
+  }
+  .sc-status {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 5px;
+  }
+
+  /* Recommendations */
+  .recs-block {
+    background: var(--cream);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .recs-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+  .rec-item {
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .rec-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .rec-icon {
+    width: 28px; height: 28px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .rec-icon svg { width: 13px; height: 13px; }
+  .rec-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gold-dim);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .rec-text {
+    font-size: 14px;
+    color: var(--navy);
+    line-height: 1.55;
+  }
+
+  /* CTA */
+  .cta-block {
+    background: var(--navy);
+    border-radius: 4px;
+    padding: 2rem 2.5rem;
+    text-align: center;
+  }
+  .cta-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .cta-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  .cta-sub strong { color: rgba(255,255,255,0.8); font-weight: 500; }
+
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .restart-link {
+    display: inline-block;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    cursor: pointer;
+    margin-top: 1rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    background: none;
+    border: none;
+  }
+  .restart-link:hover { color: rgba(255,255,255,0.6); }
+
+  .confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    top: -12px;
+    width: 8px;
+    height: 14px;
+    border-radius: 2px;
+    opacity: 0.9;
+    animation: confettiFall 1200ms ease-out forwards;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes confettiFall {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.95; }
+    100% { transform: translate3d(var(--drift, 0px), 110vh, 0) rotate(var(--spin, 360deg)); opacity: 0; }
+  }
+  .screen-exit {
+    animation: fadeOut 0.25s ease both;
+  }
+  @keyframes fadeOut {
+    to { opacity: 0; transform: translateY(-8px); }
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding-top: 3rem;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+  .footer span { color: var(--gold-dim); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-brand">NAV Global <span>×</span> Rapid Prospect</div>
+    <div class="topbar-meta">Confidential — Bobby Davidowitz</div>
+  </div>
+
+  <!-- ══ INTRO SCREEN ══ -->
+  <div id="screen-intro">
+    <div class="hero-eyebrow">AI Readiness & Growth Assessment</div>
+    <h1 class="hero-title">How ready is your business<br>for <em>AI-powered growth?</em></h1>
+    <p class="hero-sub">This assessment maps how your business operates today — across lead generation, communication, automation, training, and visibility — and identifies exactly where AI can unlock growth, efficiency, and new revenue across your three business lines.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">15</div>
+        <div class="hero-stat-label">Questions</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">5</div>
+        <div class="hero-stat-label">Sections</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">~4</div>
+        <div class="hero-stat-label">Minutes</div>
+      </div>
+    </div>
+
+    <div class="hero-divider"></div>
+
+    <button class="btn-start" onclick="startQuiz()">
+      Begin assessment
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <p class="hero-note">Prepared for your private AI readiness review</p>
+  </div>
+
+  <!-- ══ QUIZ SCREEN ══ -->
+  <div id="screen-quiz">
+    <div class="progress-row">
+      <div class="progress-section" id="prog-section">Section 1 of 5</div>
+      <div class="progress-count" id="prog-count">Q1 of 15</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-num" id="sec-num"></div>
+      <div class="section-name" id="sec-name"></div>
+    </div>
+
+    <div id="questions-wrap"></div>
+
+    <div class="nav-row">
+      <button class="btn-nav btn-back" id="btn-back" onclick="goBack()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M10 7H4M6 4L3 7l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back
+      </button>
+      <div class="section-dots" id="sec-dots"></div>
+      <button class="btn-nav btn-next" id="btn-next" onclick="goNext()">
+        Next
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 7h6M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ RESULTS SCREEN ══ -->
+  <div id="screen-results">
+    <div class="results-eyebrow">Your results</div>
+    <div class="results-title" id="res-title">AI Readiness Report</div>
+
+    <div class="score-hero">
+      <div class="score-ring-wrap">
+        <svg viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(201,168,76,0.12)" stroke-width="8"/>
+          <circle cx="55" cy="55" r="46" fill="none" stroke="url(#gRing)" stroke-width="8"
+            stroke-dasharray="289" id="ring-dash" stroke-dashoffset="289"
+            stroke-linecap="round" transform="rotate(-90 55 55)"
+            style="transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)"/>
+          <defs>
+            <linearGradient id="gRing" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#B8923A"/>
+              <stop offset="100%" stop-color="#E2C06A"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="score-inner">
+          <div class="score-pct" id="score-pct">0%</div>
+          <div class="score-of">score</div>
+        </div>
+      </div>
+      <div class="score-text">
+        <div class="score-tier" id="score-tier-label">Tier</div>
+        <div class="score-tier-name" id="score-tier-name">—</div>
+        <div class="score-desc" id="score-tier-desc">—</div>
+      </div>
+    </div>
+
+    <div class="breakdown-title">Section breakdown</div>
+    <div class="section-cards" id="section-cards"></div>
+
+    <div class="recs-block">
+      <div class="recs-head">Top priorities for your business</div>
+      <div id="recs-list"></div>
+    </div>
+
+    <div class="cta-block">
+      <div class="cta-eyebrow">Next step</div>
+      <div class="cta-title">Your Responses Are Saved</div>
+      <div class="cta-sub">
+        We will use this information as the starting point for your rollout plan across commercial real estate, lending, and agent attraction.
+      </div>
+      <button class="btn-cta" onclick="saveResultsSnapshot(null, false, true)">
+        Save my report
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 7h6M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="score-of" id="save-status" style="margin-top:10px;">Auto-saved when results load</div>
+      <br>
+      <button class="restart-link" onclick="restart()">Retake assessment</button>
+    </div>
+  </div>
+
+  <div class="footer">Prepared by <span>Christopher Nolan</span> · NAV Global Solutions · cnolan@navglobalsolutions.com</div>
+</div>
+
+<script>
+const DATA = {
+  sections: [
+    {
+      id: 1,
+      num: "Section 01",
+      name: "Lead Generation <span>& CRM</span>",
+      questions: [
+        {
+          text: "How are you currently managing your leads?",
+          opts: [
+            "Everything is in one system and organized",
+            "Multiple tools, somewhat organized",
+            "Spreadsheets + inbox + manual tracking",
+            "No clear system"
+          ]
+        },
+        {
+          text: "What happens when a new lead comes in?",
+          opts: [
+            "Instantly routed and followed up automatically",
+            "Someone manually responds within a few hours",
+            "Sometimes followed up, sometimes missed",
+            "No consistent follow-up"
+          ]
+        },
+        {
+          text: "How many pipelines do you actively manage?",
+          opts: [
+            "Clearly defined pipelines for each business line",
+            "One general pipeline for everything",
+            "Some structure, but unclear stages",
+            "No pipeline"
+          ]
+        }
+      ]
+    },
+    {
+      id: 2,
+      num: "Section 02",
+      name: "Communication <span>& Response</span>",
+      questions: [
+        {
+          text: "How quickly do you respond to new inquiries?",
+          opts: [
+            "Instantly (automated or AI-assisted)",
+            "Within a few hours",
+            "Within 24 hours",
+            "Often delayed or missed"
+          ]
+        },
+        {
+          text: "Which channels do you actively manage?",
+          opts: [
+            "All unified — SMS, email, WhatsApp, social in one thread",
+            "Multiple channels, but separate tools",
+            "Mostly email + one other channel",
+            "Just one channel"
+          ]
+        },
+        {
+          text: "Do you have AI or automation handling conversations?",
+          opts: [
+            "Yes, across multiple channels",
+            "Yes, but limited use",
+            "Testing, but not consistent",
+            "No"
+          ]
+        }
+      ]
+    },
+    {
+      id: 3,
+      num: "Section 03",
+      name: "Automation <span>& Operations</span>",
+      questions: [
+        {
+          text: "How much of your workflow is automated?",
+          opts: [
+            "Most processes are automated end-to-end",
+            "Some automation, but still manual-heavy",
+            "Minimal automation",
+            "Everything is manual"
+          ]
+        },
+        {
+          text: "What happens after a lead enters your system?",
+          opts: [
+            "Fully automated journey — nurture, follow-up, booking",
+            "Some automation + manual intervention",
+            "Mostly manual follow-ups",
+            "No defined process"
+          ]
+        },
+        {
+          text: "Can your system re-engage old leads automatically?",
+          opts: [
+            "Yes, consistently",
+            "Occasionally",
+            "Rarely",
+            "Never"
+          ]
+        }
+      ]
+    },
+    {
+      id: 4,
+      num: "Section 04",
+      name: "Training <span>& SOPs</span>",
+      questions: [
+        {
+          text: "How do you train your team today?",
+          opts: [
+            "Structured SOPs + training systems",
+            "Some documentation + onboarding",
+            "Mostly verbal or shadowing",
+            "No structured training"
+          ]
+        },
+        {
+          text: "Do you have centralized knowledge or content?",
+          opts: [
+            "Fully documented and accessible",
+            "Partially organized",
+            "Scattered across tools and files",
+            "Not documented"
+          ]
+        },
+        {
+          text: "How easy is it to onboard a new team member?",
+          opts: [
+            "Very easy — plug into the system",
+            "Moderate effort",
+            "Time-consuming",
+            "Very difficult"
+          ]
+        }
+      ]
+    },
+    {
+      id: 5,
+      num: "Section 05",
+      name: "Visibility <span>& GEO</span>",
+      questions: [
+        {
+          text: "Where do your leads primarily come from?",
+          opts: [
+            "Multiple consistent channels",
+            "1–2 main channels",
+            "Inconsistent sources",
+            "Mostly referrals / unpredictable"
+          ]
+        },
+        {
+          text: "Do you show up in AI search tools like ChatGPT, Perplexity, or Gemini?",
+          opts: [
+            "Yes, consistently",
+            "Occasionally",
+            "Rarely",
+            "Not at all"
+          ]
+        },
+        {
+          text: "How often do you publish content?",
+          opts: [
+            "Consistently — weekly or more",
+            "Monthly",
+            "Occasionally",
+            "Rarely or never"
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+const TIERS = [
+  { min: 85, label: "AI-Optimized", name: "Fully Optimized", desc: "Your systems are working. The opportunity now is to layer in AI to compound what's already there — speed, scale, and visibility." },
+  { min: 65, label: "Developing", name: "Growth Ready", desc: "You have a solid base with clear gaps. Targeted automation and AI communication agents will unlock significant leverage across your three business lines." },
+  { min: 45, label: "Inefficient", name: "Opportunity Stage", desc: "Manual processes are costing you time and deals. A structured AI growth system will transform how leads are captured, nurtured, and converted." },
+  { min: 0,  label: "Critical Gaps", name: "Foundation Needed", desc: "Your current infrastructure isn't keeping pace with your opportunity. The right AI stack will be a complete business transformation." }
+];
+
+const SEC_NAMES = ["CRM & Leads", "Communication", "Automation", "Training & SOPs", "Visibility & GEO"];
+
+const RECS_MAP = [
+  { threshold: 2.5, section: 0, label: "CRM & Lead Routing", text: "Consolidate your three business lines into dedicated pipelines with automatic lead routing. Every inquiry from every channel lands in the right place instantly." },
+  { threshold: 2.5, section: 1, label: "AI Communication Agents", text: "Deploy inbound and outbound AI voice and chat agents so no inquiry goes unanswered — 24/7, across commercial real estate, lending, and agent attraction." },
+  { threshold: 2.5, section: 2, label: "Backend Automation", text: "Build end-to-end nurture sequences, lead recapture campaigns, and pipeline automation so your team focuses on deals — not follow-ups." },
+  { threshold: 2.5, section: 3, label: "SOP Master & Course Creator", text: "Turn your 'Commercial Basics' course into a fully produced AI training platform. Onboard new agents faster and protect your IP." },
+  { threshold: 2.5, section: 4, label: "GEO Authority Builder", text: "Establish your brand and founder presence across ChatGPT, Perplexity, and Gemini with monthly AI-optimized content and entity SEO." }
+];
+
+let answers = {};
+let currentSection = 0;
+const RESULTS_STORAGE_KEY = 'ai_readiness_latest_report_v1';
+const SUBMIT_ENDPOINT = '/submit-assessment/';
+const topbarMeta = document.querySelector('.topbar-meta');
+const CLIENT_NAME = topbarMeta ? topbarMeta.textContent.replace('Confidential —', '').trim() : '';
+
+function allQIds() {
+  let ids = [];
+  DATA.sections.forEach((s, si) => s.questions.forEach((q, qi) => ids.push(`${si}-${qi}`)));
+  return ids;
+}
+
+function totalAnswered() { return Object.keys(answers).length; }
+
+function startQuiz() {
+  document.getElementById('screen-intro').style.display = 'none';
+  document.getElementById('screen-quiz').style.display = 'block';
+  renderSection(0);
+}
+
+function renderSection(si) {
+  currentSection = si;
+  const sec = DATA.sections[si];
+  document.getElementById('sec-num').textContent = sec.num;
+  document.getElementById('sec-name').innerHTML = sec.name;
+
+  const qStart = DATA.sections.slice(0, si).reduce((a, s) => a + s.questions.length, 0);
+  document.getElementById('prog-section').textContent = `Section ${si + 1} of 5`;
+  document.getElementById('prog-count').textContent = `Q${qStart + 1}–${qStart + sec.questions.length} of 15`;
+
+  const pct = (totalAnswered() / 15) * 100;
+  document.getElementById('prog-fill').style.width = pct + '%';
+
+  // dots
+  const dotsEl = document.getElementById('sec-dots');
+  dotsEl.innerHTML = DATA.sections.map((_, i) => {
+    let cls = 'sdot';
+    if (i === si) cls += ' active';
+    else if (i < si) cls += ' done';
+    return `<div class="${cls}"></div>`;
+  }).join('');
+
+  // questions
+  const wrap = document.getElementById('questions-wrap');
+  wrap.innerHTML = sec.questions.map((q, qi) => {
+    const key = `${si}-${qi}`;
+    const sel = answers[key];
+    return `
+      <div class="question-block">
+        <div class="q-label">Question ${qStart + qi + 1}</div>
+        <div class="q-text">${q.text}</div>
+        <div class="options">
+          ${q.opts.map((o, oi) => `
+            <div class="opt${sel === oi ? ' selected' : ''}" onclick="selectOpt(${si},${qi},${oi},this)">
+              <div class="opt-key">${['A','B','C','D'][oi]}</div>
+              <div class="opt-text">${o}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('btn-back').disabled = si === 0;
+  updateNextBtn();
+}
+
+function selectOpt(si, qi, oi, el) {
+  answers[`${si}-${qi}`] = oi;
+  // update UI
+  const block = el.closest('.question-block');
+  block.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  updateNextBtn();
+  // progress
+  const pct = (totalAnswered() / 15) * 100;
+  document.getElementById('prog-fill').style.width = pct + '%';
+}
+
+function sectionAnswered(si) {
+  return DATA.sections[si].questions.every((_, qi) => answers[`${si}-${qi}`] !== undefined);
+}
+
+function updateNextBtn() {
+  const btn = document.getElementById('btn-next');
+  const isLast = currentSection === DATA.sections.length - 1;
+  btn.disabled = !sectionAnswered(currentSection);
+  btn.innerHTML = isLast
+    ? 'See results <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 7h6M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    : 'Next <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 7h6M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+
+function goNext() {
+  if (!sectionAnswered(currentSection)) return;
+  if (currentSection < DATA.sections.length - 1) {
+    renderSection(currentSection + 1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    showResults();
+  }
+}
+
+function goBack() {
+  if (currentSection > 0) {
+    renderSection(currentSection - 1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function launchConfetti() {
+  const layer = document.createElement('div');
+  layer.className = 'confetti-layer';
+  document.body.appendChild(layer);
+
+  const colors = ['#C9A84C', '#E2C06A', '#10233D', '#ffffff', '#D7B75E'];
+  const count = 120;
+
+  for (let i = 0; i < count; i += 1) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti-piece';
+    piece.style.left = `${Math.random() * 100}vw`;
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = `${Math.random() * 180}ms`;
+    piece.style.animationDuration = `${900 + Math.random() * 700}ms`;
+    piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 260}px`);
+    piece.style.setProperty('--spin', `${(Math.random() > 0.5 ? 1 : -1) * (240 + Math.random() * 520)}deg`);
+    layer.appendChild(piece);
+  }
+
+  setTimeout(() => layer.remove(), 2200);
+}
+
+function buildQuestionAnswers() {
+  const qa = [];
+  DATA.sections.forEach((sec, si) => {
+    sec.questions.forEach((q, qi) => {
+      const key = `${si}-${qi}`;
+      const selectedIndex = answers[key];
+      const selectedAnswer = selectedIndex !== undefined ? q.opts[selectedIndex] : 'Not answered';
+      qa.push({
+        sectionId: sec.id,
+        sectionName: sec.name.replace(/<[^>]*>/g, '').trim(),
+        questionNumber: qa.length + 1,
+        question: q.text,
+        answer: selectedAnswer,
+        answerIndex: selectedIndex !== undefined ? selectedIndex : null
+      });
+    });
+  });
+  return qa;
+}
+
+function showResults() {
+  document.getElementById('screen-quiz').style.display = 'none';
+  const res = document.getElementById('screen-results');
+  res.style.display = 'block';
+
+  // Calculate scores
+  const secScores = DATA.sections.map((sec, si) => {
+    const avg = sec.questions.reduce((sum, _, qi) => {
+      const val = 4 - (answers[`${si}-${qi}`] || 0); // A=4, B=3, C=2, D=1
+      return sum + val;
+    }, 0) / sec.questions.length;
+    return avg;
+  });
+
+  const totalAvg = secScores.reduce((a, b) => a + b, 0) / secScores.length;
+  const pct = Math.round(((totalAvg - 1) / 3) * 100);
+
+  // Ring
+  setTimeout(() => {
+    const offset = 289 - (289 * pct / 100);
+    document.getElementById('ring-dash').style.strokeDashoffset = offset;
+    document.getElementById('score-pct').textContent = pct + '%';
+  }, 100);
+
+  // Tier
+  const tier = TIERS.find(t => pct >= t.min);
+  document.getElementById('score-tier-label').textContent = tier.label;
+  document.getElementById('score-tier-name').textContent = tier.name;
+  document.getElementById('score-tier-desc').textContent = tier.desc;
+  document.getElementById('res-title').textContent = `AI Readiness Report — ${tier.name}`;
+
+  // Section cards
+  const cardsEl = document.getElementById('section-cards');
+  cardsEl.innerHTML = secScores.map((avg, i) => {
+    const p = Math.round(((avg - 1) / 3) * 100);
+    const status = p >= 75 ? 'Optimized' : p >= 50 ? 'Developing' : p >= 30 ? 'Needs work' : 'Critical gap';
+    return `
+      <div class="section-card">
+        <div class="sc-header">
+          <div class="sc-name">${SEC_NAMES[i]}</div>
+          <div class="sc-score">${p}%</div>
+        </div>
+        <div class="sc-bar"><div class="sc-fill" id="scf-${i}" style="width:0%"></div></div>
+        <div class="sc-status">${status}</div>
+      </div>
+    `;
+  }).join('');
+
+  setTimeout(() => {
+    secScores.forEach((avg, i) => {
+      const p = Math.round(((avg - 1) / 3) * 100);
+      document.getElementById(`scf-${i}`).style.width = p + '%';
+    });
+  }, 200);
+
+  // Recommendations — show for weakest sections
+  const recsEl = document.getElementById('recs-list');
+  const sorted = secScores.map((avg, i) => ({ i, avg })).sort((a, b) => a.avg - b.avg);
+  const topRecs = sorted.slice(0, 3).map(({ i }) => RECS_MAP[i]);
+
+  recsEl.innerHTML = topRecs.map(r => `
+    <div class="rec-item">
+      <div class="rec-icon">
+        <svg viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 6.5l3.5 3.5 5.5-6" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="rec-content">
+        <div class="rec-label">${r.label}</div>
+        <div class="rec-text">${r.text}</div>
+      </div>
+    </div>
+  `).join('');
+
+  saveResultsSnapshot({
+    pct,
+    tier,
+    secScores,
+    topRecs
+  }, true);
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function submitReportToBackend(report, silent = false) {
+  const status = document.getElementById('save-status');
+  if (status && !silent) status.textContent = 'Saving to database...';
+
+  try {
+    const response = await fetch(SUBMIT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ...report,
+        clientName: CLIENT_NAME
+      })
+    });
+
+    const result = await response.json();
+    if (!response.ok || !result.ok) throw new Error(result.error || 'Failed to submit');
+
+    if (status) {
+      if (result.pdf_uploaded) status.textContent = 'Saved to database and PDF uploaded';
+      else if (result.warning) status.textContent = 'Saved to database (PDF upload pending)';
+      else status.textContent = 'Saved to database';
+    }
+    if (!silent) launchConfetti();
+  } catch (error) {
+    if (status) status.textContent = 'Saved locally only (server not reachable)';
+    if (!silent) console.error(error);
+  }
+}
+
+async function saveResultsSnapshot(precomputed = null, silent = false, triggerMessage = false) {
+  let payload = precomputed;
+
+  if (!payload) {
+    const secScores = DATA.sections.map((sec, si) => {
+      const avg = sec.questions.reduce((sum, _, qi) => {
+        const val = 4 - (answers[`${si}-${qi}`] || 0);
+        return sum + val;
+      }, 0) / sec.questions.length;
+      return avg;
+    });
+    const totalAvg = secScores.reduce((a, b) => a + b, 0) / secScores.length;
+    const pct = Math.round(((totalAvg - 1) / 3) * 100);
+    const tier = TIERS.find(t => pct >= t.min);
+    const sorted = secScores.map((avg, i) => ({ i, avg })).sort((a, b) => a.avg - b.avg);
+    const topRecs = sorted.slice(0, 3).map(({ i }) => RECS_MAP[i]);
+    payload = { pct, tier, secScores, topRecs };
+  }
+
+  const report = {
+    savedAt: new Date().toISOString(),
+    clientName: CLIENT_NAME,
+    score: payload.pct,
+    tier: payload.tier.name,
+    tierLabel: payload.tier.label,
+    sectionScores: payload.secScores.map((avg, i) => ({
+      section: SEC_NAMES[i],
+      percent: Math.round(((avg - 1) / 3) * 100)
+    })),
+    topPriorities: payload.topRecs.map(r => ({ label: r.label, text: r.text })),
+    rawAnswers: answers,
+    questionAnswers: buildQuestionAnswers()
+  };
+
+  localStorage.setItem(RESULTS_STORAGE_KEY, JSON.stringify(report));
+  const status = document.getElementById('save-status');
+  if (status && !silent) status.textContent = triggerMessage ? 'Saved locally. Syncing...' : 'Auto-saved locally';
+  await submitReportToBackend(report, silent);
+}
+
+function restart() {
+  answers = {};
+  currentSection = 0;
+  document.getElementById('screen-results').style.display = 'none';
+  document.getElementById('screen-intro').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
